@@ -8,16 +8,16 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --bg:       #f2f2f7;
-    --card:     #ffffff;
-    --border:   rgba(60,60,67,0.12);
-    --label:    #000000;
-    --muted:    #8e8e93;
+    --bg:          #f2f2f7;
+    --card:        #ffffff;
+    --border:      rgba(60,60,67,0.12);
+    --label:       #000000;
+    --muted:       #8e8e93;
     --placeholder: #c7c7cc;
-    --accent:   #2c6ef5;
-    --green:    #22b573;
-    --red:      #eb4343;
-    --divider:  rgba(60,60,67,0.12);
+    --accent:      #2c6ef5;
+    --green:       #22b573;
+    --red:         #eb4343;
+    --divider:     rgba(60,60,67,0.12);
   }
 
   body {
@@ -42,39 +42,19 @@
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
   }
-
-  .header-logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
+  .header-logo { display: flex; align-items: center; gap: 10px; }
   .header-icon {
-    width: 32px;
-    height: 32px;
+    width: 32px; height: 32px;
     background: var(--accent);
     border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: flex; align-items: center; justify-content: center;
   }
-
   .header-icon svg { display: block; }
-
-  .header-title {
-    font-size: 17px;
-    font-weight: 600;
-    letter-spacing: -0.3px;
-  }
-
+  .header-title { font-size: 17px; font-weight: 600; letter-spacing: -0.3px; }
   .btn-clear {
-    font-size: 15px;
-    color: var(--accent);
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 8px 0;
-    font-family: inherit;
+    font-size: 15px; color: var(--accent);
+    background: none; border: none; cursor: pointer;
+    padding: 8px 0; font-family: inherit;
   }
   .btn-clear:hover { opacity: 0.7; }
 
@@ -87,16 +67,11 @@
     flex-direction: column;
     gap: 12px;
   }
-
   .section-title {
-    font-size: 13px;
-    font-weight: 500;
+    font-size: 13px; font-weight: 500;
     color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    padding: 0 4px;
-    margin-bottom: 2px;
-    margin-top: 8px;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    padding: 0 4px; margin-bottom: 2px; margin-top: 8px;
   }
 
   /* ── Cards ── */
@@ -106,44 +81,21 @@
     overflow: hidden;
     box-shadow: 0 1px 3px rgba(0,0,0,0.06);
   }
-
   .row {
-    display: flex;
-    align-items: center;
-    padding: 14px 18px;
-    min-height: 52px;
+    display: flex; align-items: center;
+    padding: 14px 18px; min-height: 52px;
     border-bottom: 0.5px solid var(--divider);
   }
   .row:last-child { border-bottom: none; }
-
-  .row-label {
-    font-size: 17px;
-    color: var(--label);
-    flex: 1;
-    user-select: none;
-  }
+  .row-label { font-size: 17px; color: var(--label); flex: 1; user-select: none; }
   .row-label.muted { color: var(--muted); }
-
-  .row-input {
-    display: flex;
-    align-items: center;
-    gap: 3px;
-  }
-
-  .row-prefix {
-    font-size: 17px;
-    color: var(--muted);
-  }
-
+  .row-input { display: flex; align-items: center; gap: 3px; }
+  .row-prefix { font-size: 17px; color: var(--muted); }
   .row-field {
-    font-size: 17px;
-    color: var(--label);
-    text-align: right;
-    width: 120px;
-    border: none;
-    outline: none;
-    background: transparent;
-    font-family: inherit;
+    font-size: 17px; color: var(--label);
+    text-align: right; width: 120px;
+    border: none; outline: none;
+    background: transparent; font-family: inherit;
     -moz-appearance: textfield;
   }
   .row-field::-webkit-outer-spin-button,
@@ -151,102 +103,164 @@
   .row-field::placeholder { color: var(--placeholder); }
   .row-field:focus { color: var(--accent); }
 
+  /* product name input */
+  .name-field {
+    font-size: 17px; color: var(--label);
+    text-align: right; flex: 1;
+    border: none; outline: none;
+    background: transparent; font-family: inherit;
+  }
+  .name-field::placeholder { color: var(--placeholder); }
+  .name-field:focus { color: var(--accent); }
+
   /* ── Toggle ── */
   .toggle-wrap {
-    display: flex;
-    align-items: center;
+    display: flex; align-items: center;
     padding: 12px 18px;
     border-bottom: 0.5px solid var(--divider);
-    gap: 12px;
-    cursor: pointer;
+    gap: 12px; cursor: pointer;
   }
   .toggle-labels { flex: 1; }
   .toggle-main { font-size: 17px; color: var(--label); }
   .toggle-sub  { font-size: 12px; color: var(--muted); margin-top: 2px; }
-
-  .toggle {
-    position: relative;
-    width: 51px;
-    height: 31px;
-    flex-shrink: 0;
-  }
+  .toggle { position: relative; width: 51px; height: 31px; flex-shrink: 0; }
   .toggle input { opacity: 0; width: 0; height: 0; position: absolute; }
   .toggle-track {
-    position: absolute;
-    inset: 0;
-    border-radius: 31px;
-    background: #e5e5ea;
-    transition: background 0.22s ease;
-    cursor: pointer;
+    position: absolute; inset: 0;
+    border-radius: 31px; background: #e5e5ea;
+    transition: background 0.22s ease; cursor: pointer;
   }
   .toggle input:checked + .toggle-track { background: #34c759; }
   .toggle-thumb {
-    position: absolute;
-    top: 2px; left: 2px;
+    position: absolute; top: 2px; left: 2px;
     width: 27px; height: 27px;
-    background: #fff;
-    border-radius: 50%;
+    background: #fff; border-radius: 50%;
     box-shadow: 0 2px 6px rgba(0,0,0,0.22);
-    transition: left 0.22s ease;
-    pointer-events: none;
+    transition: left 0.22s ease; pointer-events: none;
   }
   .toggle input:checked ~ .toggle-thumb { left: 22px; }
 
   /* ── Results ── */
-  .results-card {
-    transition: opacity 0.3s, transform 0.3s;
-  }
+  .results-card { transition: opacity 0.3s, transform 0.3s; }
   .results-card.hidden {
-    opacity: 0;
-    transform: translateY(6px);
-    pointer-events: none;
-    position: absolute;
-    visibility: hidden;
+    opacity: 0; transform: translateY(6px);
+    pointer-events: none; position: absolute; visibility: hidden;
   }
-
   .profit-row {
-    display: flex;
-    align-items: center;
+    display: flex; align-items: center;
     padding: 16px 18px;
     border-bottom: 0.5px solid var(--divider);
     background: #fafafa;
   }
-  .profit-label {
-    font-size: 17px;
-    font-weight: 600;
-    flex: 1;
-  }
+  .profit-label { font-size: 17px; font-weight: 600; flex: 1; }
   .profit-value {
-    font-size: 28px;
-    font-weight: 700;
-    transition: color 0.3s;
-    letter-spacing: -0.5px;
+    font-size: 28px; font-weight: 700;
+    transition: color 0.3s; letter-spacing: -0.5px;
   }
   .profit-value.positive { color: var(--green); }
   .profit-value.negative { color: var(--red); }
   .profit-value.neutral  { color: var(--muted); }
+  .result-value { font-size: 17px; color: var(--label); font-variant-numeric: tabular-nums; }
 
-  .result-value {
+  /* ── Save button ── */
+  .btn-save {
+    width: 100%;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    padding: 16px;
     font-size: 17px;
-    color: var(--label);
-    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .btn-save:hover { opacity: 0.85; }
+  .btn-save:active { opacity: 0.7; }
+
+  /* ── Saved products table ── */
+  .table-wrap {
+    background: var(--card);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .table-header {
+    display: flex; align-items: center;
+    padding: 14px 18px;
+    border-bottom: 0.5px solid var(--divider);
+  }
+  .table-header-title { font-size: 15px; font-weight: 600; flex: 1; }
+  .btn-clear-table {
+    font-size: 13px; color: var(--red);
+    background: none; border: none;
+    cursor: pointer; font-family: inherit;
+    padding: 4px 0;
+  }
+  .btn-clear-table:hover { opacity: 0.7; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  thead th {
+    padding: 10px 18px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    border-bottom: 0.5px solid var(--divider);
+    background: #fafafa;
+  }
+  thead th:last-child { text-align: right; }
+  thead th:nth-child(2),
+  thead th:nth-child(3) { text-align: right; }
+
+  tbody tr { border-bottom: 0.5px solid var(--divider); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: #f9f9fb; }
+
+  tbody td {
+    padding: 13px 18px;
+    font-size: 15px;
+    vertical-align: middle;
+  }
+  tbody td:nth-child(2),
+  tbody td:nth-child(3) { text-align: right; font-variant-numeric: tabular-nums; }
+  tbody td:last-child   { text-align: right; }
+
+  .td-profit.positive { color: var(--green); font-weight: 600; }
+  .td-profit.negative { color: var(--red);   font-weight: 600; }
+
+  .btn-delete-row {
+    background: none; border: none;
+    color: var(--red); cursor: pointer;
+    font-size: 16px; padding: 2px 4px;
+    line-height: 1;
+  }
+  .btn-delete-row:hover { opacity: 0.6; }
+
+  .empty-state {
+    padding: 28px 18px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--placeholder);
   }
 
   /* ── Hint ── */
   .hint {
-    font-size: 12px;
-    color: var(--placeholder);
-    text-align: center;
-    padding: 4px 8px;
-    line-height: 1.6;
+    font-size: 12px; color: var(--placeholder);
+    text-align: center; padding: 4px 8px; line-height: 1.6;
   }
 
   /* ── Footer ── */
   footer {
-    text-align: center;
-    padding: 24px;
-    font-size: 12px;
-    color: var(--placeholder);
+    text-align: center; padding: 24px;
+    font-size: 12px; color: var(--placeholder);
     border-top: 0.5px solid var(--border);
     margin-top: 40px;
   }
@@ -256,6 +270,7 @@
     main { padding: 20px 16px 48px; }
     header { padding: 0 16px; }
     .profit-value { font-size: 24px; }
+    thead th, tbody td { padding-left: 12px; padding-right: 12px; }
   }
 </style>
 </head>
@@ -282,6 +297,11 @@
 
   <!-- Input card -->
   <div class="card">
+    <div class="row">
+      <span class="row-label">Product name</span>
+      <input class="name-field" type="text" placeholder="e.g. Carling 6-pack" id="productName">
+    </div>
+
     <div class="row">
       <span class="row-label">Case cost</span>
       <div class="row-input">
@@ -323,35 +343,55 @@
   <p class="section-title" id="resultsLabel" style="display:none">Results</p>
 
   <div class="card results-card hidden" id="resultsCard">
-
     <div class="row">
       <span class="row-label muted">Case cost (inc-VAT)</span>
       <span class="result-value" id="incVatCost">£0.00</span>
     </div>
-
     <div class="row">
       <span class="row-label muted">Cost per item</span>
       <span class="result-value" id="costPerItem">£0.00</span>
     </div>
-
     <div class="profit-row">
       <span class="profit-label">Profit per item</span>
       <span class="profit-value neutral" id="profitPerItem">£0.00</span>
     </div>
-
     <div class="row">
       <span class="row-label muted">Margin</span>
       <span class="result-value" id="margin">0.00%</span>
     </div>
-
     <div class="row">
       <span class="row-label muted">Markup</span>
       <span class="result-value" id="markup">0.00%</span>
     </div>
-
   </div>
 
+  <!-- Save button -->
+  <button class="btn-save hidden" id="saveBtn" onclick="saveProduct()">
+    + Save to product list
+  </button>
+
   <p class="hint" id="hintText">Enter your case cost, items per case, and selling price to see your profit.</p>
+
+  <!-- Saved products table -->
+  <p class="section-title" id="tableLabel" style="display:none">Saved products</p>
+
+  <div class="table-wrap" id="tableWrap" style="display:none">
+    <div class="table-header">
+      <span class="table-header-title">Product list</span>
+      <button class="btn-clear-table" onclick="clearTable()">Clear all</button>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Profit/item</th>
+          <th>Margin</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
 
 </main>
 
@@ -360,6 +400,9 @@
 </footer>
 
 <script>
+  const STORAGE_KEY = 'retailCalc_products';
+  let lastResult = null;
+
   function fmt(n) { return n.toFixed(2); }
 
   function calculate() {
@@ -375,14 +418,16 @@
     const card    = document.getElementById('resultsCard');
     const label   = document.getElementById('resultsLabel');
     const hint    = document.getElementById('hintText');
+    const saveBtn = document.getElementById('saveBtn');
 
     card.classList.toggle('hidden', !canCalc);
+    saveBtn.classList.toggle('hidden', !canCalc);
     label.style.display = canCalc ? 'block' : 'none';
     hint.textContent = canCalc
       ? 'Margin = profit ÷ sell price  ·  Markup = profit ÷ cost price'
       : 'Enter your case cost, items per case, and selling price to see your profit.';
 
-    if (!canCalc) return;
+    if (!canCalc) { lastResult = null; return; }
 
     const incVatCase = addVat ? caseCost * 1.20 : caseCost;
     const costItem   = incVatCase / itemsPerCase;
@@ -399,21 +444,98 @@
     profitEl.textContent = (profit < 0 ? '-£' : '£') + fmt(Math.abs(profit));
     profitEl.className = 'profit-value ' +
       (profit > 0 ? 'positive' : profit < 0 ? 'negative' : 'neutral');
+
+    lastResult = { profit, margin };
+  }
+
+  function saveProduct() {
+    if (!lastResult) return;
+    const name = document.getElementById('productName').value.trim() || 'Unnamed product';
+    const products = loadProducts();
+    products.push({
+      id:     Date.now(),
+      name:   name,
+      profit: lastResult.profit,
+      margin: lastResult.margin
+    });
+    saveProducts(products);
+    renderTable();
+  }
+
+  function loadProducts() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+    catch { return []; }
+  }
+
+  function saveProducts(products) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+  }
+
+  function deleteProduct(id) {
+    const products = loadProducts().filter(p => p.id !== id);
+    saveProducts(products);
+    renderTable();
+  }
+
+  function clearTable() {
+    if (confirm('Clear all saved products?')) {
+      localStorage.removeItem(STORAGE_KEY);
+      renderTable();
+    }
+  }
+
+  function renderTable() {
+    const products  = loadProducts();
+    const tableWrap = document.getElementById('tableWrap');
+    const tableLabel = document.getElementById('tableLabel');
+    const tbody     = document.getElementById('tableBody');
+
+    if (products.length === 0) {
+      tableWrap.style.display  = 'none';
+      tableLabel.style.display = 'none';
+      return;
+    }
+
+    tableWrap.style.display  = 'block';
+    tableLabel.style.display = 'block';
+    tbody.innerHTML = '';
+
+    products.forEach(p => {
+      const profitClass = p.profit >= 0 ? 'positive' : 'negative';
+      const profitStr   = (p.profit < 0 ? '-£' : '£') + fmt(Math.abs(p.profit));
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${escHtml(p.name)}</td>
+        <td class="td-profit ${profitClass}">${profitStr}</td>
+        <td>${fmt(p.margin)}%</td>
+        <td><button class="btn-delete-row" onclick="deleteProduct(${p.id})" title="Remove">✕</button></td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function escHtml(str) {
+    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
 
   function clearAll() {
-    document.getElementById('caseCost').value = '';
+    document.getElementById('productName').value  = '';
+    document.getElementById('caseCost').value     = '';
     document.getElementById('itemsPerCase').value = '';
     document.getElementById('sellingPrice').value = '';
-    document.getElementById('vatToggle').checked = false;
+    document.getElementById('vatToggle').checked  = false;
     document.getElementById('vatSub').textContent = 'Using case cost as entered';
     document.getElementById('resultsCard').classList.add('hidden');
     document.getElementById('resultsLabel').style.display = 'none';
+    document.getElementById('saveBtn').classList.add('hidden');
     document.getElementById('hintText').textContent =
       'Enter your case cost, items per case, and selling price to see your profit.';
+    lastResult = null;
   }
+
+  // Load saved products on page open
+  renderTable();
 </script>
 
 </body>
 </html>
-
